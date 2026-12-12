@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Arif Hossain — Mobile App &amp; Web Developer</title>
+  <meta
+    name="description"
+    content="Portfolio & Experience of Md. Arif Hossain — Mobile App (Flutter), Web Developer, Supabase/PostgreSQL &amp; Operations."
+  />
+
+  <link rel="icon" type="image/png" href="assets/ah-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <!-- Demo Prototype Strip -->
+  <div class="demo-bar" id="demoBar" hidden>
+    <div class="demo-bar-inner">
+      <span class="demo-pill">PROTOTYPE</span>
+      <span id="demoBannerText">Demo Prototype Mode</span>
+      <button type="button" class="demo-dismiss" id="dismissDemoBtn" aria-label="Dismiss demo notice">✕</button>
+    </div>
+  </div>
+
+  <!-- HERO AREA WRAPPER (Wraps Navbar + Hero with unified NexUI atmospheric backdrop) -->
+  <div class="hero-area" id="top">
+    <div class="hero-area-backdrop" aria-hidden="true"></div>
+    <div class="hero-dot-grid" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="siteNavbar">
+      <div class="container nav-inner">
+        <a href="#top" class="nav-brand" aria-label="Md. Arif Hossain Home">
+          <img src="assets/ah-logo.png" alt="Md. Arif Hossain Logo" class="nav-logo-img" />
+        </a>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            class="menu-button"
+            id="menuToggleBtn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <span class="hamburger-lines" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+          <a href="#Contact-Us" class="nav-btn">CONTACT ME</a>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Purple-Tinted Full-Width Dropdown Menu -->
+      <div class="container nav-drawer-wrap">
+        <nav class="nav-menu" id="navMenu" hidden aria-label="Site sections">
+          <a href="#top" class="nav-link"><span class="nav-link-text" data-text="Home">Home</span></a>
+          <a href="#why-choose-us" class="nav-link"><span class="nav-link-text" data-text="Why Choose Me">Why Choose Me</span></a>
+          <a href="#Services" class="nav-link"><span class="nav-link-text" data-text="Experience &amp; Services">Experience &amp; Services</span></a>
+          <a href="#Work-Process" class="nav-link"><span class="nav-link-text" data-text="Work Process">Work Process</span></a>
+          <a href="#About-Me" class="nav-link"><span class="nav-link-text" data-text="About Me">About Me</span></a>
+          <a href="#Project" class="nav-link"><span class="nav-link-text" data-text="Projects">Projects</span></a>
+          <a href="#Credentials" class="nav-link"><span class="nav-link-text" data-text="Skills &amp; Education">Skills &amp; Education</span></a>
+          <a href="#Faq" class="nav-link"><span class="nav-link-text" data-text="FAQ">FAQ</span></a>
+          <a href="#Contact-Us" class="nav-link"><span class="nav-link-text" data-text="Contact Me">Contact Me</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-left-bottom" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <!-- Left Hero Column -->
+          <div class="hero-left">
+            <p class="hero-greeting anim-hero-left" id="heroGreeting">Hi, I’m Arif Rahman</p>
+            <h2 class="hero-serif-tagline anim-hero-up" id="heroTagline">
+              I Design Digital Experiences That People Love to Use
+            </h2>
+
+            <div class="hero-exp-counter anim-hero-up">
+              <div class="odometer-value" id="heroOdometer" data-target="5+">5+</div>
+              <span class="counter-label" id="heroYearsLabel">Years Experience</span>
+            </div>
+
+            <div class="anim-hero-up">
+              <a href="#Contact-Us" class="split-cta">
+                <span class="split-cta-icon" aria-hidden="true">
+                  <span class="arrow-slide">↳</span>
+                </span>
+                <span class="split-cta-label">
+                  <span class="swap-inner" data-text="Let’s Talk" id="heroCtaLabel">Let’s Talk</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Center Spacer / Portrait aligns centrally below -->
+          <div class="hero-center-spacer" aria-hidden="true"></div>
+
+          <!-- Right Hero Column -->
+          <div class="hero-right">
+            <a href="#Project" class="hero-work-card anim-hero-right">
+              <div class="hero-work-thumb">
+                <img src="assets/mockup-mobile.jpg" alt="Featured Mobile App Work" id="heroWorkImg" />
+              </div>
+              <div class="hero-work-bar">
+                <span class="work-bar-text">
+                  <span class="swap-inner" data-text="VIEW MY WORK" id="heroWorkTitle">VIEW MY WORK</span>
+                </span>
+                <span class="work-bar-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+
+            <div class="hero-bio-card anim-hero-right">
+              <p id="heroBioCard"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Massive #8b5cf6 Watermark H1 behind portrait -->
+        <div class="hero-title-wrap">
+          <h1 class="hero-watermark" id="heroWatermark">UI UX DESIGNER</h1>
+        </div>
+
+        <!-- Centered Studio Portrait layered OVER center of watermark -->
+        <img
+          src="assets/arif-portrait.png"
+          alt="Arif Rahman Studio Portrait"
+          class="hero-portrait anim-hero-portrait"
+          id="heroPortrait"
+        />
+      </div>
+
+      <!-- Bottom #0b0d12 smooth fade vignette -->
+      <div class="hero-overlay-vignette" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <main>
+    <!-- SKILLS MARQUEE -->
+    <section class="marquee-section" aria-label="Core capabilities">
+      <div class="marquee-overlay" aria-hidden="true"></div>
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </section>
+
+    <!-- Animated Section Divider -->
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- WHY CHOOSE ME (3D Sticky Scroll Flip Stage) -->
+    <section class="section why-section" id="why-choose-us">
+      <div class="container">
+        <div class="split-header" id="whyHeader"></div>
+      </div>
+
+      <div class="why-scroll-stage" id="whyScrollStage">
+        <div class="container why-sticky">
+          <div class="why-grid" id="whyGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- EXPERIENCE & SERVICES -->
+    <section class="section" id="Services">
+      <div class="container">
+        <div class="split-header" id="servicesHeader"></div>
+
+        <div class="services-layout">
+          <div class="services-tabs" id="servicesTabs" role="tablist" aria-label="Experience & Services"></div>
+
+          <div class="service-detail-panel anim-fade-up">
+            <div class="service-meta-pill" id="serviceMeta"></div>
+            <p class="service-summary" id="serviceSummary"></p>
+
+            <span class="includes-label">KEY IMPACT &amp; DELIVERABLES:</span>
+            <ul class="includes-list" id="serviceIncludes"></ul>
+
+            <a href="#Contact-Us" class="split-cta">
+              <span class="split-cta-icon" aria-hidden="true">
+                <span class="arrow-slide">↳</span>
+              </span>
+              <span class="split-cta-label">
+                <span class="swap-inner" data-text="Let’s Talk">Let’s Talk</span>
+              </span>
+            </a>
+
+            <div class="service-preview-card">
+              <img src="assets/mockup-workflow.svg" alt="Service Preview" id="servicePreviewImg" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- WORK PROCESS -->
+    <section class="section" id="Work-Process">
+      <div class="container">
+        <div class="split-header" id="processHeader"></div>
+
+        <div class="process-stage">
+          <svg class="process-lines" viewBox="0 0 1000 520" fill="none" aria-hidden="true">
+            <line class="process-line" x1="250" y1="130" x2="430" y2="230" stroke="#8b5cf6" stroke-width="1.5" stroke-opacity="0.7" />
+            <line class="process-line" x1="750" y1="130" x2="570" y2="230" stroke="#8b5cf6" stroke-width="1.5" stroke-opacity="0.7" />
+            <line class="process-line" x1="250" y1="390" x2="430" y2="290" stroke="#8b5cf6" stroke-width="1.5" stroke-opacity="0.7" />
+            <line class="process-line" x1="750" y1="390" x2="570" y2="290" stroke="#8b5cf6" stroke-width="1.5" stroke-opacity="0.7" />
+          </svg>
+
+          <div class="process-grid" id="processGrid"></div>
+
+          <div class="process-center-card anim-flip-card">
+            <img src="assets/hero-portrait.svg" alt="Arif Rahman" id="processCenterImg" />
+            <div class="process-center-overlay">
+              <p id="processCenterName">Hi, I’m Arif Rahman</p>
+              <a href="#Project" class="process-center-badge" id="processCenterBadge">CHOOSE ME</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- ABOUT ME & CAREER STATS -->
+    <section class="section" id="About-Me">
+      <div class="container">
+        <div class="split-header" id="aboutHeader"></div>
+
+        <div class="about-layout">
+          <div class="about-portrait-card anim-fade-up">
+            <div class="about-glow" aria-hidden="true"></div>
+            <img src="assets/hero-portrait.svg" alt="Arif Rahman" id="aboutPortraitImg" />
+          </div>
+
+          <div class="about-content">
+            <h3 class="about-lead">
+              <span id="aboutLeadWhite"></span>
+              <span class="muted-lead" id="aboutLeadMuted"></span>
+            </h3>
+
+            <div class="about-paragraphs" id="aboutParagraphs"></div>
+
+            <a href="#Contact-Us" class="split-cta">
+              <span class="split-cta-icon" aria-hidden="true">
+                <span class="arrow-slide">↳</span>
+              </span>
+              <span class="split-cta-label">
+                <span class="swap-inner" data-text="Let’s Talk">Let’s Talk</span>
+              </span>
+            </a>
+
+            <div class="about-stats-bar" id="aboutStatsBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- PROJECTS (#Project) -->
+    <section class="section" id="Project">
+      <div class="container">
+        <div class="split-header project-header-anim" id="projectsHeader"></div>
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- SKILLS, EDUCATION & REFERENCES -->
+    <section class="section" id="Credentials">
+      <div class="container">
+        <div class="split-header" id="credentialsHeader"></div>
+        <div class="testimonials-bento" id="credentialsBento"></div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="section" id="Faq">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-left">
+            <div class="section-pill">
+              <span class="sparkle" aria-hidden="true">✦</span>
+              <span id="faqPill">FAQ</span>
+            </div>
+            <h2 class="faq-heading anim-faq-heading">
+              <span id="faqLine1">FREQUENTLY</span><br />
+              <span id="faqLine2">ASKED QUESTIONS</span>
+            </h2>
+            <p class="faq-sub" id="faqDesc"></p>
+            <div class="giant-qmark" aria-hidden="true">?</div>
+          </div>
+
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <div class="divider-line left"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <!-- CONTACT US -->
+    <section class="section" id="Contact-Us">
+      <div class="container">
+        <div class="split-header" id="contactHeader"></div>
+
+        <div class="contact-layout">
+          <div class="contact-visual-card anim-fade-up">
+            <div class="about-glow" aria-hidden="true"></div>
+            <img src="assets/hero-portrait.svg" alt="Connect with Arif" id="contactVisualImg" />
+            <div class="contact-quick-badge">
+              <span id="contactLocation">Dhaka · Remote</span>
+              <button type="button" class="copy-chip" id="copyEmailBtn">Copy Email</button>
+            </div>
+          </div>
+
+          <form class="contact-form-card anim-fade-up" id="contactForm">
+            <div class="form-field">
+              <label for="contactName" class="sr-only">Full Name</label>
+              <input id="contactName" type="text" placeholder="Full Name" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contactEmail" class="sr-only">Email Address</label>
+                <input id="contactEmail" type="email" placeholder="Email Address" required />
+              </div>
+              <div class="form-field">
+                <label for="contactPhone" class="sr-only">Phone Number</label>
+                <input id="contactPhone" type="tel" placeholder="Phone Number" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage" class="sr-only">Message</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+            </div>
+
+            <div class="interest-block">
+              <span class="interest-label">SELECT INTEREST / SCOPE</span>
+              <div class="interest-grid" id="interestGrid"></div>
+            </div>
+
+            <button type="submit" class="contact-submit-btn">Send Message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container footer-top">
+      <div class="footer-left">
+        <form class="newsletter-box" id="newsletterForm">
+          <label for="newsletterEmail" class="sr-only">Newsletter email</label>
+          <input id="newsletterEmail" type="email" placeholder="Enter your email here" required />
+          <button type="submit" class="newsletter-btn" aria-label="Subscribe">↵</button>
+        </form>
+
+        <div class="footer-columns">
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#top" class="footer-link">Home</a></li>
+              <li><a href="#Services" class="footer-link">Experience</a></li>
+              <li><a href="#Project" class="footer-link">Projects</a></li>
+              <li><a href="#About-Me" class="footer-link">About Me</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Social Links</h4>
+            <ul id="footerSocialList"></ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#Contact-Us" class="footer-link" id="footerEmailLink">hello@arifrahman.dev</a></li>
+              <li><span id="footerPhone">+880 1700-000000</span></li>
+              <li><span id="footerLocation">Remote Worldwide</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider" aria-hidden="true"></div>
+
+      <div class="footer-right">
+        <div class="footer-author">
+          <img src="assets/hero-portrait.svg" alt="Arif Rahman" id="footerAvatar" />
+          <span id="footerAuthorTag">Hey, I’m Arif Rahman</span>
+        </div>
+        <h3 class="footer-serif-headline" id="footerHeadline">
+          Turning bold ideas into digital products people love.
+        </h3>
+        <div class="footer-social-circles" id="footerSocialCircles"></div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom-meta">
+      <span id="footerCopyright">© 2026 Arif Rahman. All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="#why-choose-us">Capabilities</a>
+        <a href="#Project">Case Studies</a>
+        <a href="#Contact-Us">Hire Me</a>
+      </div>
+    </div>
+
+    <!-- Iconic Cropped Giant Magenta/Violet Wordmark -->
+    <div class="footer-giant-wordmark" id="footerWordmark" aria-hidden="true">ARIFUI</div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      <div class="modal-image-wrap">
+        <img src="" alt="" id="modalImage" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="section-pill" id="modalCategory">Project</span>
+          <span class="modal-year" id="modalYear">2025</span>
+          <span class="modal-impact" id="modalImpact">+44% Impact</span>
+        </div>
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <p class="modal-overview" id="modalOverview"></p>
+        <h4 class="modal-subhead">KEY OUTCOMES</h4>
+        <ul class="includes-list" id="modalOutcomes"></ul>
+        <div class="modal-stack" id="modalStack"></div>
+        <div class="modal-links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="data.js?v=9"></script>
+  <script src="script.js?v=9"></script>
+</body>
+</html>
