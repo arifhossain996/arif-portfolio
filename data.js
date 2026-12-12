@@ -1,5 +1,5 @@
 /**
- * PORTFOLIO DATA CONFIGURATION — MD. ARIF HOSSAIN
+ * PORTFOLIO DATA CONFIGURATION — ARIF HOSSEN
  * Populated directly from CV (Mobile App & Web Developer | Database, Digital Marketing & Operations)
  */
 
@@ -7,7 +7,7 @@ window.PORTFOLIO_DATA = {
   meta: {
     brandName: "ARIF.",
     footerWordmark: "ARIF.DEV",
-    fullName: "Md. Arif Hossain",
+    fullName: "Arif Hossen",
     watermarkTitle: "APP & WEB DEV",
     email: "arifhossainseo@gmail.com",
     phone: "+880 1518-645996",
@@ -18,7 +18,7 @@ window.PORTFOLIO_DATA = {
   },
 
   hero: {
-    greeting: "Hi, I’m Md. Arif Hossain",
+    greeting: "Hi, I’m Arif Hossen",
     tagline: "I Build Mobile Apps, Web Platforms & Cloud Systems",
     yearsCount: "7+",
     yearsLabel: "Years Tech & Ops Experience",
@@ -405,7 +405,7 @@ window.PORTFOLIO_DATA = {
   footer: {
     bioHeadline: "Building reliable mobile apps, websites & cloud backends.",
     newsletterPlaceholder: "Enter your email here",
-    copyright: "© 2026 Md. Arif Hossain. All rights reserved.",
+    copyright: "© 2026 Arif Hossen. All rights reserved.",
     socials: [
       { label: "Fix Dhaka", short: "FD", url: "#Project" },
       { label: "Hohenloher Gold", short: "HG", url: "https://hohenloher-gold.de" },
