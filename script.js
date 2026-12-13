@@ -474,16 +474,70 @@
       }
     });
 
-    $("#contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = $("#contactName").value.trim();
-      $("#formStatus").textContent = `Thanks${name ? `, ${name}` : ""}! Demo preview received. Connect Formspree/Web3Forms when hosting.`;
-      e.target.reset();
-      document.querySelectorAll(".interest-pill.selected").forEach((p) => {
-        p.classList.remove("selected");
-        p.querySelector(".interest-check").textContent = "";
+    async function sendEmailPayload(payload) {
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(data.meta.email)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
       });
-      showToast("Message preview sent");
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || result.success === false || result.success === "false") {
+        throw new Error(result.message || "Delivery failed");
+      }
+      return result;
+    }
+
+    $("#contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if ($("#contactHoney")?.value) return;
+
+      const name = $("#contactName").value.trim();
+      const email = $("#contactEmail").value.trim();
+      const phone = $("#contactPhone").value.trim();
+      const message = $("#contactMessage").value.trim();
+      const selectedInterests = Array.from(document.querySelectorAll(".interest-pill.selected"))
+        .map((pill) => pill.querySelector("span:last-child")?.textContent?.trim())
+        .filter(Boolean);
+
+      const submitBtn = $("#contactSubmitBtn");
+      const statusEl = $("#formStatus");
+      statusEl.classList.remove("error");
+      statusEl.textContent = "Sending your message...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        await sendEmailPayload({
+          name,
+          email,
+          phone: phone || "Not provided",
+          scope: selectedInterests.length ? selectedInterests.join(", ") : "General Inquiry",
+          message,
+          _replyto: email,
+          _subject: `New Portfolio Message from ${name}`,
+          _template: "table",
+          _captcha: "false"
+        });
+
+        statusEl.textContent = `Thanks${name ? `, ${name}` : ""}! Your message has been sent to ${data.meta.email}.`;
+        e.target.reset();
+        document.querySelectorAll(".interest-pill.selected").forEach((p) => {
+          p.classList.remove("selected");
+          p.querySelector(".interest-check").textContent = "";
+        });
+        showToast("Message sent successfully");
+      } catch {
+        statusEl.classList.add("error");
+        statusEl.textContent = `Could not send automatically right now. Please email ${data.meta.email} directly.`;
+        showToast("Please try again or email directly");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
     });
 
     // Footer
@@ -523,10 +577,27 @@
       circleWrap.appendChild(circle);
     });
 
-    $("#newsletterForm").addEventListener("submit", (e) => {
+    $("#newsletterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      e.target.reset();
-      showToast("Subscribed (demo preview)");
+      const subscriberEmail = $("#newsletterEmail").value.trim();
+      const btn = e.target.querySelector("button[type='submit']");
+      if (btn) btn.disabled = true;
+      try {
+        await sendEmailPayload({
+          email: subscriberEmail,
+          message: `New visitor update/contact request from ${subscriberEmail}`,
+          _replyto: subscriberEmail,
+          _subject: `Portfolio Update Request from ${subscriberEmail}`,
+          _template: "table",
+          _captcha: "false"
+        });
+        e.target.reset();
+        showToast("Subscribed! Arif has been notified.");
+      } catch {
+        showToast(`Could not send — email ${data.meta.email}`);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     });
   }
 

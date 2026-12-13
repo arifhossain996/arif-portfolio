@@ -1627,14 +1627,23 @@ img {
   transition: background-color 0.2s ease;
 }
 
-.contact-submit-btn:hover {
+.contact-submit-btn:hover:not(:disabled) {
   background: #7c3aed;
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.68;
+  cursor: wait;
 }
 
 .form-status {
   margin: 0;
   font-size: 0.88rem;
   color: #34d399;
+}
+
+.form-status.error {
+  color: #f87171;
 }
 
 /* Footer */

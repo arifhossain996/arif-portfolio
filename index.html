@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <!-- Demo Prototype Strip -->
@@ -359,25 +359,26 @@
           </div>
 
           <form class="contact-form-card anim-fade-up" id="contactForm">
+            <input type="text" id="contactHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
             <div class="form-field">
               <label for="contactName" class="sr-only">Full Name</label>
-              <input id="contactName" type="text" placeholder="Full Name" required />
+              <input id="contactName" name="name" type="text" placeholder="Full Name" required />
             </div>
 
             <div class="form-row-2">
               <div class="form-field">
                 <label for="contactEmail" class="sr-only">Email Address</label>
-                <input id="contactEmail" type="email" placeholder="Email Address" required />
+                <input id="contactEmail" name="email" type="email" placeholder="Email Address" required />
               </div>
               <div class="form-field">
                 <label for="contactPhone" class="sr-only">Phone Number</label>
-                <input id="contactPhone" type="tel" placeholder="Phone Number" />
+                <input id="contactPhone" name="phone" type="tel" placeholder="Phone Number" />
               </div>
             </div>
 
             <div class="form-field">
               <label for="contactMessage" class="sr-only">Message</label>
-              <textarea id="contactMessage" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
             </div>
 
             <div class="interest-block">
@@ -385,7 +386,7 @@
               <div class="interest-grid" id="interestGrid"></div>
             </div>
 
-            <button type="submit" class="contact-submit-btn">Send Message</button>
+            <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">Send Message</button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -483,7 +484,7 @@
   <!-- GSAP 3 + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=10"></script>
-  <script src="script.js?v=10"></script>
+  <script src="data.js?v=11"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
